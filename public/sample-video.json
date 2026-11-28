@@ -1,0 +1,16 @@
+[
+  { "text": " Hai", "startMs": 200, "endMs": 600, "timestampMs": 200, "confidence": 0.95 },
+  { "text": " teman-teman,", "startMs": 620, "endMs": 1200, "timestampMs": 620, "confidence": 0.96 },
+  { "text": " tonton", "startMs": 1300, "endMs": 1700, "timestampMs": 1300, "confidence": 0.94 },
+  { "text": " video", "startMs": 1750, "endMs": 2100, "timestampMs": 1750, "confidence": 0.97 },
+  { "text": " ini", "startMs": 2150, "endMs": 2400, "timestampMs": 2150, "confidence": 0.98 },
+  { "text": " sampai", "startMs": 2450, "endMs": 2800, "timestampMs": 2450, "confidence": 0.95 },
+  { "text": " habis!", "startMs": 2850, "endMs": 3300, "timestampMs": 2850, "confidence": 0.96 },
+  { "text": " Ini", "startMs": 3500, "endMs": 3800, "timestampMs": 3500, "confidence": 0.98 },
+  { "text": " adalah", "startMs": 3850, "endMs": 4200, "timestampMs": 3850, "confidence": 0.97 },
+  { "text": " contoh", "startMs": 4250, "endMs": 4700, "timestampMs": 4250, "confidence": 0.95 },
+  { "text": " caption", "startMs": 4750, "endMs": 5200, "timestampMs": 4750, "confidence": 0.96 },
+  { "text": " otomatis", "startMs": 5250, "endMs": 5800, "timestampMs": 5250, "confidence": 0.94 },
+  { "text": " gaya", "startMs": 5900, "endMs": 6200, "timestampMs": 5900, "confidence": 0.97 },
+  { "text": " TikTok!", "startMs": 6250, "endMs": 6900, "timestampMs": 6250, "confidence": 0.98 }
+]
