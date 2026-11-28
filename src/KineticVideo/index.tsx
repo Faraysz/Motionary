@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import {
   AbsoluteFill,
+  Audio,
   Sequence,
+  staticFile,
   useDelayRender,
 } from "remotion";
 import { loadFont } from "../load-font";
@@ -17,11 +19,27 @@ import {
 } from "./Scenes";
 import { KineticShortProps } from "./types";
 
+export const SCENE_DURATIONS = {
+  scene1: 200, // ~6.6s (audio 6.46s)
+  scene2: 205, // ~6.8s (audio 6.67s)
+  scene3: 250, // ~8.3s (audio 8.16s)
+  scene4: 215, // ~7.1s (audio 6.84s)
+  scene5: 170, // ~5.6s (audio 5.26s)
+};
+
+export const TOTAL_KINETIC_FRAMES =
+  SCENE_DURATIONS.scene1 +
+  SCENE_DURATIONS.scene2 +
+  SCENE_DURATIONS.scene3 +
+  SCENE_DURATIONS.scene4 +
+  SCENE_DURATIONS.scene5; // 1040 frames
+
 export const KineticShort: React.FC<KineticShortProps> = ({
   accentColor = "#FFE600",
   secondaryColor = "#00F5FF",
   highlightColor = "#39E508",
-  authorHandle = "@kreator.id",
+  authorHandle = "@notyourraysz",
+  includeVoiceover = true,
 }) => {
   const { delayRender, continueRender } = useDelayRender();
   const [handle] = useState(() => delayRender());
@@ -34,6 +52,12 @@ export const KineticShort: React.FC<KineticShortProps> = ({
         continueRender(handle);
       });
   }, [continueRender, handle]);
+
+  const scene1Start = 0;
+  const scene2Start = scene1Start + SCENE_DURATIONS.scene1; // 200
+  const scene3Start = scene2Start + SCENE_DURATIONS.scene2; // 405
+  const scene4Start = scene3Start + SCENE_DURATIONS.scene3; // 655
+  const scene5Start = scene4Start + SCENE_DURATIONS.scene4; // 870
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0B0F19" }}>
@@ -74,28 +98,37 @@ export const KineticShort: React.FC<KineticShortProps> = ({
       </div>
 
       {/* ---------------------------------------------------- */}
-      {/* SCENE 1: HOOK (0 - 90 frames, 3s) */}
+      {/* SCENE 1: HOOK (0 - 200 frames) */}
       {/* ---------------------------------------------------- */}
-      <Sequence durationInFrames={90}>
-        <DynamicTransition type="zoom-pop" durationInFrames={90}>
+      <Sequence durationInFrames={SCENE_DURATIONS.scene1}>
+        {includeVoiceover && (
+          <Audio src={staticFile("voice-scene1.mp3")} volume={1} />
+        )}
+        <DynamicTransition type="zoom-pop" durationInFrames={SCENE_DURATIONS.scene1}>
           <HookScene accentColor={accentColor} secondaryColor={secondaryColor} />
         </DynamicTransition>
       </Sequence>
 
       {/* ---------------------------------------------------- */}
-      {/* SCENE 2: POIN 1 (90 - 195 frames, 3.5s) */}
+      {/* SCENE 2: POIN 1 (200 - 405 frames) */}
       {/* ---------------------------------------------------- */}
-      <Sequence from={90} durationInFrames={105}>
-        <DynamicTransition type="slide-left" durationInFrames={105}>
+      <Sequence from={scene2Start} durationInFrames={SCENE_DURATIONS.scene2}>
+        {includeVoiceover && (
+          <Audio src={staticFile("voice-scene2.mp3")} volume={1} />
+        )}
+        <DynamicTransition type="slide-left" durationInFrames={SCENE_DURATIONS.scene2}>
           <Point1Scene accentColor={accentColor} secondaryColor={secondaryColor} />
         </DynamicTransition>
       </Sequence>
 
       {/* ---------------------------------------------------- */}
-      {/* SCENE 3: POIN 2 (195 - 300 frames, 3.5s) */}
+      {/* SCENE 3: POIN 2 (405 - 655 frames) */}
       {/* ---------------------------------------------------- */}
-      <Sequence from={195} durationInFrames={105}>
-        <DynamicTransition type="zoom-pop" durationInFrames={105}>
+      <Sequence from={scene3Start} durationInFrames={SCENE_DURATIONS.scene3}>
+        {includeVoiceover && (
+          <Audio src={staticFile("voice-scene3.mp3")} volume={1} />
+        )}
+        <DynamicTransition type="zoom-pop" durationInFrames={SCENE_DURATIONS.scene3}>
           <Point2Scene
             accentColor={accentColor}
             secondaryColor={secondaryColor}
@@ -105,19 +138,25 @@ export const KineticShort: React.FC<KineticShortProps> = ({
       </Sequence>
 
       {/* ---------------------------------------------------- */}
-      {/* SCENE 4: POIN 3 (300 - 390 frames, 3s) */}
+      {/* SCENE 4: POIN 3 (655 - 870 frames) */}
       {/* ---------------------------------------------------- */}
-      <Sequence from={300} durationInFrames={90}>
-        <DynamicTransition type="slide-left" durationInFrames={90}>
+      <Sequence from={scene4Start} durationInFrames={SCENE_DURATIONS.scene4}>
+        {includeVoiceover && (
+          <Audio src={staticFile("voice-scene4.mp3")} volume={1} />
+        )}
+        <DynamicTransition type="slide-left" durationInFrames={SCENE_DURATIONS.scene4}>
           <Point3Scene accentColor={accentColor} secondaryColor={secondaryColor} />
         </DynamicTransition>
       </Sequence>
 
       {/* ---------------------------------------------------- */}
-      {/* SCENE 5: OUTRO / CTA (390 - 480 frames, 3s) */}
+      {/* SCENE 5: OUTRO / CTA (870 - 1040 frames) */}
       {/* ---------------------------------------------------- */}
-      <Sequence from={390} durationInFrames={90}>
-        <DynamicTransition type="fade-up" durationInFrames={90}>
+      <Sequence from={scene5Start} durationInFrames={SCENE_DURATIONS.scene5}>
+        {includeVoiceover && (
+          <Audio src={staticFile("voice-scene5.mp3")} volume={1} />
+        )}
+        <DynamicTransition type="fade-up" durationInFrames={SCENE_DURATIONS.scene5}>
           <OutroScene
             accentColor={accentColor}
             secondaryColor={secondaryColor}

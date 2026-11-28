@@ -10,17 +10,18 @@ import { Card } from "./Card";
 import { KineticLine } from "./KineticWord";
 
 // ----------------------------------------------------
-// SCENE 1: THE HOOK
+// SCENE 1: THE HOOK (200 frames / ~6.6s)
+// Audio: "Stop scrolling! Tiga trik bikin video viral di tahun 2025!"
 // ----------------------------------------------------
 export const HookScene: React.FC<{
   accentColor: string;
   secondaryColor: string;
 }> = ({ accentColor, secondaryColor }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
 
-  // Subtle zoom-in punch for the entire scene
-  const cameraZoom = interpolate(frame, [0, 90], [0.95, 1.05]);
+  // Subtle continuous camera zoom
+  const cameraZoom = interpolate(frame, [0, durationInFrames], [0.97, 1.04]);
 
   const badgeSpring = spring({
     frame,
@@ -61,19 +62,20 @@ export const HookScene: React.FC<{
         <span>PERINGATAN ALGORITMA</span>
       </div>
 
-      {/* Main Kinetic Hook */}
+      {/* "Stop scrolling!" -> frame 4 */}
       <KineticLine
         words={[
           { text: "STOP", color: "#FF3366", rotation: -4, highlight: true, highlightColor: "#FF2A5F" },
           { text: "SCROLLING!", color: "#FFFFFF", rotation: 3 },
         ]}
         startDelay={4}
-        stagger={6}
+        stagger={8}
         fontSize={105}
       />
 
       <div style={{ height: 20 }} />
 
+      {/* "Tiga trik bikin video viral" -> frame 42 */}
       <KineticLine
         words={[
           { text: "3", highlight: true, highlightColor: accentColor },
@@ -81,24 +83,25 @@ export const HookScene: React.FC<{
           { text: "VIDEO", color: "#FFFFFF" },
           { text: "VIRAL", highlight: true, highlightColor: secondaryColor, rotation: 3 },
         ]}
-        startDelay={18}
-        stagger={5}
+        startDelay={42}
+        stagger={7}
         fontSize={84}
       />
 
+      {/* "di tahun 2025!" -> frame 85 */}
       <KineticLine
         words={[
           { text: "DI", color: "#E0E0E0" },
           { text: "TAHUN", color: "#E0E0E0" },
           { text: "2025!", highlight: true, highlightColor: accentColor, rotation: -2 },
         ]}
-        startDelay={36}
-        stagger={5}
+        startDelay={85}
+        stagger={7}
         fontSize={78}
       />
 
-      {/* Modern Subcard */}
-      <Card delay={45} borderColor={accentColor} width="85%">
+      {/* Modern Subcard -> frame 120 */}
+      <Card delay={120} borderColor={accentColor} width="85%">
         <div style={{ textAlign: "center", color: "#F0F0F0", fontSize: 34, fontWeight: 700 }}>
           💡 <span style={{ color: accentColor }}>99% Kreator</span> Belum Terapkan Rumus Ini!
         </div>
@@ -108,7 +111,8 @@ export const HookScene: React.FC<{
 };
 
 // ----------------------------------------------------
-// SCENE 2: POINT 1 (HOOK 3 DETIK)
+// SCENE 2: POINT 1 (205 frames / ~6.8s)
+// Audio: "Satu. Hook tiga detik pertama. Jangan pernah basa-basi!"
 // ----------------------------------------------------
 export const Point1Scene: React.FC<{
   accentColor: string;
@@ -152,28 +156,31 @@ export const Point1Scene: React.FC<{
         01
       </div>
 
+      {/* "Hook tiga detik pertama" -> frame 10 */}
       <KineticLine
         words={[
           { text: "HOOK", highlight: true, highlightColor: accentColor },
           { text: "3", highlight: true, highlightColor: "#FFFFFF" },
           { text: "DETIK", highlight: true, highlightColor: accentColor },
         ]}
-        startDelay={5}
-        stagger={5}
+        startDelay={10}
+        stagger={8}
         fontSize={95}
       />
 
+      {/* "Jangan pernah basa-basi!" -> frame 55 */}
       <KineticLine
         words={[
           { text: "JANGAN", color: "#FF3366", rotation: -2 },
           { text: "BASA-BASI!", color: "#FF3366", rotation: 3, highlight: true, highlightColor: "#FF2A5F" },
         ]}
-        startDelay={20}
-        stagger={6}
+        startDelay={55}
+        stagger={9}
         fontSize={85}
       />
 
-      <Card delay={35} borderColor={secondaryColor}>
+      {/* Retensi Card -> frame 95 */}
+      <Card delay={95} borderColor={secondaryColor}>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: 32, color: "#8E9BB0", fontWeight: 700 }}>Retensi Awal</span>
@@ -192,7 +199,8 @@ export const Point1Scene: React.FC<{
 };
 
 // ----------------------------------------------------
-// SCENE 3: POINT 2 (TEKS KINETIK BERGERAK)
+// SCENE 3: POINT 2 (250 frames / ~8.3s)
+// Audio: "Dua. Gunakan teks kinetik dinamis. Delapan puluh persen orang nonton tanpa suara!"
 // ----------------------------------------------------
 export const Point2Scene: React.FC<{
   accentColor: string;
@@ -236,17 +244,19 @@ export const Point2Scene: React.FC<{
         02
       </div>
 
+      {/* "Gunakan teks kinetik dinamis" -> frame 12 */}
       <KineticLine
         words={[
           { text: "TEKS", color: "#FFFFFF" },
           { text: "KINETIK", highlight: true, highlightColor: secondaryColor },
           { text: "DINAMIS", highlight: true, highlightColor: highlightColor, rotation: -3 },
         ]}
-        startDelay={5}
-        stagger={5}
+        startDelay={12}
+        stagger={8}
         fontSize={88}
       />
 
+      {/* "Delapan puluh persen nonton tanpa suara!" -> frame 68 */}
       <KineticLine
         words={[
           { text: "80%", highlight: true, highlightColor: accentColor, rotation: -2 },
@@ -254,12 +264,13 @@ export const Point2Scene: React.FC<{
           { text: "MUTE!", highlight: true, highlightColor: "#FF3366", rotation: 3 },
           { text: "🔇", color: "#FFFFFF" },
         ]}
-        startDelay={20}
-        stagger={5}
+        startDelay={68}
+        stagger={8}
         fontSize={80}
       />
 
-      <Card delay={35} borderColor={highlightColor}>
+      {/* Card -> frame 125 */}
+      <Card delay={125} borderColor={highlightColor}>
         <div style={{ textAlign: "center" }}>
           <div
             style={{
@@ -285,7 +296,8 @@ export const Point2Scene: React.FC<{
 };
 
 // ----------------------------------------------------
-// SCENE 4: POINT 3 (SEAMLESS LOOPING)
+// SCENE 4: POINT 3 (215 frames / ~7.1s)
+// Audio: "Tiga. Seamless looping. Bikin penonton nonton berulang kali!"
 // ----------------------------------------------------
 export const Point3Scene: React.FC<{
   accentColor: string;
@@ -300,7 +312,6 @@ export const Point3Scene: React.FC<{
     config: { damping: 10, mass: 0.5 },
   });
 
-  // Infinite rotate for loop icon
   const loopRotate = frame * 4;
 
   return (
@@ -331,13 +342,14 @@ export const Point3Scene: React.FC<{
         03
       </div>
 
+      {/* "Seamless looping" -> frame 12 */}
       <KineticLine
         words={[
           { text: "SEAMLESS", highlight: true, highlightColor: "#FF00AA" },
           { text: "LOOPING", highlight: true, highlightColor: secondaryColor, rotation: 2 },
         ]}
-        startDelay={5}
-        stagger={6}
+        startDelay={12}
+        stagger={8}
         fontSize={95}
       />
 
@@ -352,6 +364,7 @@ export const Point3Scene: React.FC<{
         🔁
       </div>
 
+      {/* "Bikin penonton nonton berulang kali!" -> frame 60 */}
       <KineticLine
         words={[
           { text: "BIKIN", color: "#FFFFFF" },
@@ -359,12 +372,13 @@ export const Point3Scene: React.FC<{
           { text: "BERULANG", highlight: true, highlightColor: accentColor },
           { text: "KALI!", highlight: true, highlightColor: accentColor, rotation: 3 },
         ]}
-        startDelay={18}
-        stagger={5}
+        startDelay={60}
+        stagger={7}
         fontSize={74}
       />
 
-      <Card delay={35} borderColor="#FF00AA">
+      {/* Card -> frame 110 */}
+      <Card delay={110} borderColor="#FF00AA">
         <div style={{ textAlign: "center", color: "#F0F0F0", fontSize: 32 }}>
           Sambungkan kalimat terakhir kembali ke hook awal video! 🔥
         </div>
@@ -374,7 +388,8 @@ export const Point3Scene: React.FC<{
 };
 
 // ----------------------------------------------------
-// SCENE 5: OUTRO & CALL TO ACTION
+// SCENE 5: OUTRO & CALL TO ACTION (170 frames / ~5.6s)
+// Audio: "Simpan video ini, dan follow untuk tips konten kreator lainnya!"
 // ----------------------------------------------------
 export const OutroScene: React.FC<{
   accentColor: string;
@@ -387,7 +402,7 @@ export const OutroScene: React.FC<{
   const pulse = interpolate(Math.sin(frame * 0.15), [-1, 1], [0.97, 1.05]);
 
   const buttonSpring = spring({
-    frame,
+    frame: frame - 40,
     fps,
     config: { damping: 10, mass: 0.4 },
   });
@@ -400,6 +415,7 @@ export const OutroScene: React.FC<{
         padding: "0 40px",
       }}
     >
+      {/* "Simpan video ini" -> frame 6 */}
       <KineticLine
         words={[
           { text: "SIMPAN", highlight: true, highlightColor: accentColor },
@@ -407,17 +423,18 @@ export const OutroScene: React.FC<{
           { text: "INI!", highlight: true, highlightColor: secondaryColor, rotation: 3 },
           { text: "💾", color: "#FFFFFF" },
         ]}
-        startDelay={4}
-        stagger={6}
+        startDelay={6}
+        stagger={7}
         fontSize={90}
       />
 
       <div style={{ height: 24 }} />
 
-      {/* Pulsing CTA Follow Button */}
+      {/* Pulsing CTA Follow Button -> frame 40 */}
       <div
         style={{
           transform: `scale(${buttonSpring * pulse})`,
+          opacity: buttonSpring > 0.05 ? 1 : 0,
           background: `linear-gradient(90deg, ${accentColor}, #FF9900)`,
           color: "#000000",
           padding: "26px 52px",
@@ -438,6 +455,7 @@ export const OutroScene: React.FC<{
         <span style={{ textDecoration: "underline" }}>{authorHandle}</span>
       </div>
 
+      {/* "Dan follow untuk tips konten kreator lainnya!" -> frame 65 */}
       <KineticLine
         words={[
           { text: "UNTUK", color: "#A0AEC0" },
@@ -445,8 +463,8 @@ export const OutroScene: React.FC<{
           { text: "KONTEN", highlight: true, highlightColor: secondaryColor },
           { text: "LAINNYA! 🔥", color: "#FFFFFF" },
         ]}
-        startDelay={20}
-        stagger={5}
+        startDelay={65}
+        stagger={7}
         fontSize={65}
       />
     </AbsoluteFill>

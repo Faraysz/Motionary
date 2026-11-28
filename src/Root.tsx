@@ -5,7 +5,7 @@ import {
   calculateCaptionedVideoMetadata,
   captionedVideoSchema,
 } from "./CaptionedVideo";
-import { KineticShort } from "./KineticVideo";
+import { KineticShort, TOTAL_KINETIC_FRAMES } from "./KineticVideo";
 import { kineticShortSchema } from "./KineticVideo/types";
 
 export const RemotionRoot: React.FC = () => {
@@ -16,7 +16,7 @@ export const RemotionRoot: React.FC = () => {
         id="KineticShort"
         component={KineticShort}
         schema={kineticShortSchema}
-        durationInFrames={480}
+        durationInFrames={TOTAL_KINETIC_FRAMES}
         fps={30}
         width={1080}
         height={1920}
@@ -25,7 +25,8 @@ export const RemotionRoot: React.FC = () => {
           accentColor: "#FFE600",
           secondaryColor: "#00F5FF",
           highlightColor: "#39E508",
-          authorHandle: "@kreator.id",
+          authorHandle: "@notyourraysz",
+          includeVoiceover: true,
         }}
       />
 
@@ -39,6 +40,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{
           src: staticFile("sample-video.mp4"),
+          useVoiceover: true,
         }}
       />
     </>

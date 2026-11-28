@@ -5,7 +5,8 @@ export const kineticShortSchema = z.object({
   accentColor: z.string().default("#FFE600"), // Neon Yellow
   secondaryColor: z.string().default("#00F5FF"), // Cyber Cyan
   highlightColor: z.string().default("#39E508"), // Neon Green
-  authorHandle: z.string().default("@kreator.id"),
+  authorHandle: z.string().default("@notyourraysz"),
+  includeVoiceover: z.boolean().default(true),
 });
 
 export type KineticShortProps = z.infer<typeof kineticShortSchema>;

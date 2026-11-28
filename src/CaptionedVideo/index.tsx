@@ -3,11 +3,13 @@ import { getVideoMetadata } from "@remotion/media-utils";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AbsoluteFill,
+  Audio,
   CalculateMetadataFunction,
   cancelRender,
   getStaticFiles,
   OffthreadVideo,
   Sequence,
+  staticFile,
   useDelayRender,
   useVideoConfig,
   watchStaticFile,
@@ -24,10 +26,13 @@ export type SubtitleProp = {
 
 export const captionedVideoSchema = z.object({
   src: z.string(),
+  useVoiceover: z.boolean().default(true),
 });
 
+export type CaptionedVideoProps = z.infer<typeof captionedVideoSchema>;
+
 export const calculateCaptionedVideoMetadata: CalculateMetadataFunction<
-  z.infer<typeof captionedVideoSchema>
+  CaptionedVideoProps
 > = async ({ props }) => {
   const fps = 30;
   const metadata = await getVideoMetadata(props.src);
@@ -47,14 +52,12 @@ const getFileExists = (file: string) => {
 };
 
 // How many captions should be displayed at a time?
-// Try out:
-// - 1500 to display a lot of words at a time
-// - 200 to only display 1 word at a time
 const SWITCH_CAPTIONS_EVERY_MS = 1200;
 
-export const CaptionedVideo: React.FC<{
-  src: string;
-}> = ({ src }) => {
+export const CaptionedVideo: React.FC<CaptionedVideoProps> = ({
+  src,
+  useVoiceover = true,
+}) => {
   const [subtitles, setSubtitles] = useState<Caption[]>([]);
   const { delayRender, continueRender } = useDelayRender();
   const [handle] = useState(() => delayRender());
@@ -111,8 +114,12 @@ export const CaptionedVideo: React.FC<{
             objectFit: "cover",
           }}
           src={src}
+          muted={useVoiceover}
         />
       </AbsoluteFill>
+      {useVoiceover && (
+        <Audio src={staticFile("sample-video-voice.mp3")} volume={1} />
+      )}
       {pages.map((page, index) => {
         const nextPage = pages[index + 1] ?? null;
         const subtitleStartFrame = (page.startMs / 1000) * fps;
@@ -131,7 +138,7 @@ export const CaptionedVideo: React.FC<{
             from={subtitleStartFrame}
             durationInFrames={durationInFrames}
           >
-            <SubtitlePage key={index} page={page} />;
+            <SubtitlePage key={index} page={page} />
           </Sequence>
         );
       })}
